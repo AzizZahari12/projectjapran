@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMKM Lokal - Platform Promosi Produk & Kalkulator HPP</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-store"></i>
+                <span>UMKM Lokal</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Beranda</a></li>
+                <li><a href="#products" class="nav-link">Produk</a></li>
+                <li><a href="#add-product" class="nav-link">Tambah Produk</a></li>
+                <li><a href="#hpp-calculator" class="nav-link">Kalkulator HPP</a></li>
+                <li><a href="#about" class="nav-link">Tentang</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="nav-actions">
+                <button class="wishlist-btn" id="wishlistToggle">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </button>
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Halaman Beranda -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Dukung UMKM Lokal</h1>
+                    <p>Platform digital untuk mempromosikan produk UMKM dan menghitung harga jual yang tepat</p>
+                    <div class="hero-buttons">
+                        <a href="#products" class="btn btn-primary">Lihat Produk</a>
+                        <a href="#hpp-calculator" class="btn btn-secondary">Kalkulator HPP</a>
+                    </div>
+                </div>
+            </div>
+
+            <section class="featured-products">
+                <div class="container">
+                    <h2>Produk Rekomendasi</h2>
+                    <div class="products-grid" id="featuredProducts">
+                        <!-- Produk akan dimuat di sini -->
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Halaman Daftar Produk -->
+        <section id="products" class="page">
+            <div class="container">
+                <h1>Daftar Produk</h1>
+                
+                <div class="products-controls">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Cari produk...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    
+                    <div class="filters">
+                        <select id="categoryFilter">
+                            <option value="">Semua Kategori</option>
+                            <option value="makanan">Makanan</option>
+                            <option value="minuman">Minuman</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="kerajinan">Kerajinan</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                        
+                        <select id="sortFilter">
+                            <option value="">Urutkan</option>
+                            <option value="price-asc">Harga Terendah</option>
+                            <option value="price-desc">Harga Tertinggi</option>
+                            <option value="name-asc">Nama A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="allProducts">
+                    <!-- Produk akan dimuat di sini -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman Detail Produk -->
+        <section id="product-detail" class="page">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('products')">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </button>
+                <div class="product-detail-content" id="productDetailContent">
+                    <!-- Detail produk akan dimuat di sini -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman Tambah Produk -->
+        <section id="add-product" class="page">
+            <div class="container">
+                <h1>Tambah Produk</h1>
+                <form class="product-form" id="addProductForm">
+                    <div class="form-group">
+                        <label for="productName">Nama Produk</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productPrice">Harga (Rp)</label>
+                        <input type="number" id="productPrice" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productCategory">Kategori</label>
+                        <select id="productCategory" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="makanan">Makanan</option>
+                            <option value="minuman">Minuman</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="kerajinan">Kerajinan</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Deskripsi</label>
+                        <textarea id="productDescription" rows="4" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productImage">URL Gambar (opsional)</label>
+                        <input type="url" id="productImage" placeholder="https://example.com/gambar.jpg">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productPhone">Nomor WhatsApp</label>
+                        <input type="tel" id="productPhone" placeholder="628123456789" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Tambah Produk</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Halaman Kalkulator HPP -->
+        <section id="hpp-calculator" class="page">
+            <div class="container">
+                <h1>Kalkulator Harga Pokok Produksi (HPP)</h1>
+                
+                <div class="hpp-info">
+                    <h3>Apa itu HPP?</h3>
+                    <p>Harga Pokok Produksi (HPP) adalah total biaya yang dikeluarkan untuk memproduksi satu unit produk. 
+                    Dengan mengetahui HPP, Anda dapat menentukan harga jual yang tepat dan memastikan keuntungan yang wajar.</p>
+                </div>
+
+                <form class="hpp-form" id="hppForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hppProductName">Nama Produk</label>
+                            <input type="text" id="hppProductName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rawMaterialCost">Biaya Bahan Baku (Rp)</label>
+                            <input type="number" id="rawMaterialCost" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="laborCost">Biaya Tenaga Kerja (Rp)</label>
+                            <input type="number" id="laborCost" min="0" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="operationalCost">Biaya Operasional (Rp)</label>
+                            <input type="number" id="operationalCost" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productionQuantity">Jumlah Produksi</label>
+                            <input type="number" id="productionQuantity" min="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profitMargin">Margin Keuntungan (%)</label>
+                            <input type="number" id="profitMargin" min="0" max="100" value="30" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Hitung HPP</button>
+                        <button type="button" class="btn btn-secondary" id="resetHpp">Reset</button>
+                    </div>
+                </form>
+
+                <div class="hpp-result" id="hppResult" style="display: none;">
+                    <h3>Hasil Perhitungan</h3>
+                    <div class="result-grid">
+                        <div class="result-card">
+                            <h4>Total Biaya Produksi</h4>
+                            <p class="result-value" id="totalCost">Rp 0</p>
+                        </div>
+                        <div class="result-card">
+                            <h4>HPP per Produk</h4>
+                            <p class="result-value" id="hppPerProduct">Rp 0</p>
+                        </div>
+                        <div class="result-card">
+                            <h4>Rekomendasi Harga Jual</h4>
+                            <p class="result-value highlight" id="recommendedPrice">Rp 0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman About -->
+        <section id="about" class="page">
+            <div class="container">
+                <h1>Tentang UMKM Lokal</h1>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Misi Kami</h2>
+                        <p>UMKM Lokal adalah platform digital yang dibuat khusus untuk membantu pelaku usaha kecil dan menengah di Indonesia. 
+                        Kami percaya bahwa setiap produk UMKM memiliki nilai dan potensi yang luar biasa.</p>
+                        
+                        <h3>Fitur Utama</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Promosi produk gratis</li>
+                            <li><i class="fas fa-check"></i> Kalkulator HPP akurat</li>
+                            <li><i class="fas fa-check"></i> Mudah digunakan</li>
+                            <li><i class="fas fa-check"></i> Responsive di semua perangkat</li>
+                        </ul>
+                        
+                        <h3>Kenapa Memilih Kami?</h3>
+                        <p>Platform ini dirancang dengan bahasa yang sederhana dan interface yang user-friendly, 
+                        sehingga siapa saja dapat menggunakannya tanpa perlu pengetahuan teknis yang mendalam.</p>
+                    </div>
+                    
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-store"></i>
+                            <h3>1000+</h3>
+                            <p>UMKM Terdaftar</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-box"></i>
+                            <h3>5000+</h3>
+                            <p>Produk Terjual</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calculator"></i>
+                            <h3>10,000+</h3>
+                            <p>Perhitungan HPP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Wishlist Modal -->
+    <div class="modal" id="wishlistModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Wishlist Saya</h3>
+                <button class="modal-close" onclick="closeWishlistModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="wishlistItems">
+                    <!-- Wishlist items akan dimuat di sini -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Produk berhasil ditambahkan!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
